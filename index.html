@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucas & Davi Bros</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="800" height="480"></canvas>
+        <div id="ui-layer">
+            <div id="hud" class="hidden">
+                <div class="hud-item">SCORE: <span id="scoreVal">0</span></div>
+                <div class="hud-item">COINS: <span id="coinsVal">0</span></div>
+                <div class="hud-item hearts-hud">LIFE: <span id="livesVal" class="hearts-display"></span></div>
+            </div>
+
+            <div id="settings-overlay" class="hidden">
+                <div id="settings-panel" class="hidden">
+                    <div id="settings-title" class="settings-title">OPTIONS</div>
+                    <label class="settings-field" for="resolution-select">
+                        <span>RESOLUTION</span>
+                        <select id="resolution-select">
+                            <option value="640x360">640 x 360</option>
+                            <option value="800x480">800 x 480</option>
+                            <option value="960x540">960 x 540</option>
+                            <option value="1280x720">1280 x 720</option>
+                        </select>
+                    </label>
+                    <label class="settings-toggle-row" for="fullscreen-toggle">
+                        <span>FULLSCREEN</span>
+                        <input id="fullscreen-toggle" type="checkbox">
+                    </label>
+                    <label class="settings-field" for="volume-range">
+                        <span>VOLUME</span>
+                        <input id="volume-range" type="range" min="0" max="100" step="1" value="70">
+                    </label>
+                    <label class="settings-toggle-row" for="scanlines-toggle">
+                        <span>SCANLINES</span>
+                        <input id="scanlines-toggle" type="checkbox">
+                    </label>
+                    <label class="settings-toggle-row" for="smoothing-toggle">
+                        <span>PIXEL SMOOTHING</span>
+                        <input id="smoothing-toggle" type="checkbox">
+                    </label>
+                    <button id="resume-game-btn" type="button">RESUME GAME</button>
+                    <button id="return-title-btn" type="button">RETURN TO TITLE</button>
+                    <p class="settings-hint">Saved automatically in this browser.</p>
+                </div>
+            </div>
+
+            <div id="screen-start" class="screen">
+                <div class="title-stars"></div>
+                <div class="start-cloud cloud-a"></div>
+                <div class="start-cloud cloud-b"></div>
+                <div class="start-cloud cloud-c"></div>
+                <div class="start-cloud cloud-d"></div>
+                <div class="start-cloud cloud-e"></div>
+                <div class="start-cloud cloud-f"></div>
+                <div class="start-cloud cloud-g"></div>
+                <div class="start-mountain mountain-a"></div>
+                <div class="start-mountain mountain-b"></div>
+                <div class="start-mountain mountain-c"></div>
+                <div class="start-bushes bush-a"></div>
+                <div class="start-bushes bush-b"></div>
+                <div class="start-ground"></div>
+                <div class="title-stage-scene">
+                    <div class="title-scene-cloud cloud-left"><img id="title-cloud-a" src="" alt=""></div>
+                    <div class="title-scene-cloud cloud-right"><img id="title-cloud-b" src="" alt=""></div>
+                    <div class="title-scene-cloud cloud-mid-left"><img id="title-cloud-c" src="" alt=""></div>
+                    <div class="title-scene-cloud cloud-mid-right"><img id="title-cloud-d" src="" alt=""></div>
+                    <div class="title-scene-bush"><img id="title-bush" src="" alt=""></div>
+                    <div class="title-scene-coins">
+                        <img id="title-coin-a" src="" alt="">
+                        <img id="title-coin-b" src="" alt="">
+                        <img id="title-coin-c" src="" alt="">
+                    </div>
+                    <div id="title-stage-platform" class="title-stage-platform"></div>
+                    <div class="title-stage-actors">
+                        <div class="title-actor lucas">
+                            <span class="actor-shadow"></span>
+                            <img id="title-lucas-sprite" src="" alt="Lucas correndo">
+                        </div>
+                        <div class="title-actor davi">
+                            <span class="actor-shadow"></span>
+                            <img id="title-davi-sprite" src="" alt="Davi pulando">
+                        </div>
+                    </div>
+                </div>
+                <div class="start-badge">1 PLAYER GAME</div>
+                <div class="start-title-stack">
+                    <div class="start-logo">
+                        <div class="logo-cloud-frame">
+                            <div class="logo-wordmark">LUCAS & DAVI</div>
+                            <div class="logo-submark">WORLD</div>
+                        </div>
+                    </div>
+                    <div class="start-menu-shell">
+                        <div id="title-press-start" class="title-press-start">PRESS ENTER OR START</div>
+                        <div id="title-menu-panel" class="start-card hidden">
+                            <div class="start-card-title">1 PLAYER GAME</div>
+                            <div class="start-menu title-menu-grid">
+                                <button id="start-game-btn" type="button" class="menu-btn title-menu-btn selected">START GAME</button>
+                                <button id="open-options-btn" type="button" class="menu-btn title-menu-btn">OPTIONS</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="screen-char-select" class="screen hidden">
+                <div class="select-cloud select-cloud-a"></div>
+                <div class="select-cloud select-cloud-b"></div>
+                <div class="select-banner">PLAYER SELECT</div>
+                <div class="select-header">
+                    <div class="select-title">CHOOSE YOUR HERO</div>
+                    <div class="select-subtitle">16-BIT BROS READY FOR ADVENTURE</div>
+                </div>
+                <div class="character-select">
+                    <div class="char-option active" id="opt-lucas" onclick="selectChar('lucas')">
+                        <div class="char-panel-top lucas-panel">SPEED / BALANCE</div>
+                        <div class="char-sprite lucas">
+                            <img id="img-lucas" src="" alt="Lucas">
+                        </div>
+                        <span class="char-name">LUCAS</span>
+                        <span class="char-role">RED DASHER</span>
+                    </div>
+                    <div class="char-option" id="opt-davi" onclick="selectChar('davi')">
+                        <div class="char-panel-top davi-panel">JUMP / CONTROL</div>
+                        <div class="char-sprite davi">
+                            <img id="img-davi" src="" alt="Davi">
+                        </div>
+                        <span class="char-name">DAVI</span>
+                        <span class="char-role">BLUE RIDER</span>
+                    </div>
+                </div>
+                <div class="select-controls">
+                    <span>ARROWS TO SWITCH</span>
+                    <span>ENTER TO CONFIRM</span>
+                </div>
+                <div class="select-floor"></div>
+            </div>
+
+            <div id="level-intro" class="hidden">
+                <div class="intro-banner top"></div>
+                <div class="intro-banner bottom"></div>
+                <div class="intro-content">
+                    <div class="level-tag">STAGE 1</div>
+                    <div class="level-name">PARQUINHO</div>
+                    <div class="sonic-ring"></div>
+                </div>
+            </div>
+
+            <div id="screen-gameover" class="screen hidden">
+                <h1 style="color: #ff4a4a;">GAME OVER</h1>
+                <p>Final Score: <span id="finalScoreVal">0</span></p>
+                <p>Press ENTER to Restart</p>
+            </div>
+
+            <div id="screen-win" class="screen hidden">
+                <h1 style="color: #4aff4a;">LEVEL CLEARED!</h1>
+                <p>Score: <span id="winScoreVal">0</span></p>
+                <p>Press ENTER to Play Again</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="sprites.js"></script>
+    <script src="level.js"></script>
+    <script src="entities.js"></script>
+    <script src="engine.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
